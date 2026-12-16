@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stephen Grace</title>
+  <meta name="description" content="Associate Creative Director at Uber. Developing thoughtful brand and motion design systems.">
+  <meta property="og:title" content="Stephen Grace">
+  <meta property="og:description" content="Associate Creative Director at Uber. Developing thoughtful brand and motion design systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://stephengrace.com">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <style>
+  /* Layout: text top-left on black. One row of same-size images and looping videos pinned to the bottom, drifting
+     right to left. Hover the row: the drift pauses. Click one: it grows in place and the others shrink. */
+  :root {
+    --bg: #000000;
+    --fg: #ffffff;
+    --highlight: #FF5100;
+    --font: "Helvetica Neue", "HelveticaNeue", Helvetica, Arial, sans-serif;
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  html { background: var(--bg); }
+  body {
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font);
+    font-weight: 500;
+    font-size: clamp(11.7px, 0.765vw, 13.8px);
+    line-height: 1.05;
+    letter-spacing: -0.005em;
+  }
+  .top {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2;
+    pointer-events: none;
+    padding-top: calc(8px + env(safe-area-inset-top, 0px));
+    padding-bottom: 8px;
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+  .top a { pointer-events: auto; }
+  h1 { font: inherit; text-transform: uppercase; }
+  ::selection { background: var(--highlight); color: var(--fg); }
+  ::-moz-selection { background: var(--highlight); color: var(--fg); }
+  .group { margin-top: 1.05em; }
+  .top a { display: block; width: fit-content; color: inherit; text-decoration: none; }
+  .top a:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+  .group:has(#email:empty) { display: none; }
+  .arrow { display: inline-block; margin-left: 0.28em; line-height: 0; transition: transform 400ms cubic-bezier(0.5, 0, 0.05, 1); }
+  .arrow svg { display: block; width: 0.92em; height: 0.67em; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: butt; stroke-linejoin: miter; overflow: visible; }
+  #email:focus-visible .arrow { transform: translateX(3px); }
+  @media (hover: hover) { #email:hover .arrow { transform: translateX(3px); } }
+  @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
+
+  /* Without script the row is a plain strip you can scroll by hand. */
+  .rail {
+    position: fixed;
+    inset: 0 0 env(safe-area-inset-bottom, 0px) 0;
+    display: flex;
+    align-items: flex-end;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+  }
+  .rail::-webkit-scrollbar { display: none; }
+  .rail img, .rail video { display: block; flex: none; height: 39.75vh; width: auto; max-width: none; }
+  .rail video { aspect-ratio: 1190 / 1684; object-fit: cover; background: #000; }
+  .rail.is-over { cursor: pointer; }
+
+  /* With script each image is placed and scaled every frame. */
+  .rail.is-live { display: block; overflow: hidden; touch-action: none; }
+  .is-live img, .is-live video {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: auto;
+    visibility: hidden;
+    transform-origin: 0 100%;
+    will-change: transform;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+  </style>
+</head>
+<body>
+<div class="top">
+  <h1>Stephen Grace</h1>
+  <p>Developing thoughtful brand and motion design systems.</p>
+  <div class="group">
+    <p>Associate Creative Director at Uber (2026&mdash;Present)</p>
+    <p>Senior Designer at PORTO ROCHA (2024&mdash;2025)</p>
+    <p>Senior Designer at Christopher Doyle &amp; Co. (2016&mdash;2022)</p>
+  </div>
+  <div class="group">
+    <a id="email" href="#" aria-label="Email Stephen"></a>
+  </div>
+</div>
+
+<!-- To change the order, cut and paste whole <img> or <video> lines. Everything should share one aspect ratio. -->
+<div class="rail">
+  <video src="video/constellation.mp4" poster="video/constellation.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: Taurus Constellation lettering"></video>
+  <img src="images/SG_01.jpg" width="1272" height="1800" alt="#decOde: A collection of HEX colour code words, pink booklet cover" decoding="async">
+  <video src="video/confetti-poster.mp4" poster="video/confetti-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: The Corner Shop clearance sale with yellow confetti"></video>
+  <img src="images/SG_08.jpg" width="1272" height="1800" alt="PASSÉ, a ballet exhibition by Brad Walls: poster with dancers in concentric circles on red" decoding="async">
+  <img src="images/SG_03.jpg" width="1272" height="1800" alt="#decOde: pages for #ca571e, #c105e7, #5a55ed and #7a7700" decoding="async">
+  <video src="video/blooming-flower.mp4" poster="video/blooming-flower.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: a white rose blooming on pale blue"></video>
+  <img src="images/SG_05.jpg" width="1272" height="1800" alt="#decOde: pages for #c0ffee, #dabbed, #decade and #deface" decoding="async">
+  <video src="video/faces-poster.mp4" poster="video/faces-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: collaged objects forming faces"></video>
+  <img src="images/SG_12.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: printed lyric sheet" decoding="async">
+  <img src="images/SG_15.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knit sketches and portrait crop" decoding="async">
+  <img src="images/SG_10.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: track credits" decoding="async">
+  <video src="video/sanctuary.mp4" poster="video/sanctuary.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Sanctuary: animated lookbook"></video>
+  <img src="images/SG_06.jpg" width="1272" height="1800" alt="PASSÉ: red poster with vertical lettering" decoding="async">
+  <video src="video/taurus-specimen.mp4" poster="video/taurus-specimen.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated type specimen poster: Taurus"></video>
+  <video src="video/self.mp4" poster="video/self.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Self: animated lookbook"></video>
+  <img src="images/SG_09.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: album cover" decoding="async">
+  <img src="images/SG_07.jpg" width="1272" height="1800" alt="PASSÉ: dark red poster with exhibition details" decoding="async">
+  <img src="images/SG_04.jpg" width="1272" height="1800" alt="#decOde: pages for #d00d1e, #d00dad, #ba11ad and #beaded" decoding="async">
+  <video src="video/chair-poster.mp4" poster="video/chair-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: concentric red and blue stripes"></video>
+  <video src="video/passe-posters.mp4" poster="video/passe-posters.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="PASSÉ, a ballet exhibition by Brad Walls: animated posters"></video>
+  <img src="images/SG_02.jpg" width="1272" height="1800" alt="#decOde: pages for #acce55, #babb1e, #beefed and #b00b00" decoding="async">
+  <img src="images/SG_11.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: blue vinyl record label" decoding="async">
+  <img src="images/SG_14.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knitwear lookbook layout" decoding="async">
+  <video src="video/stacked-poster.mp4" poster="video/stacked-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: stacked text and portraits"></video>
+  <img src="images/SG_13.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: list of instruments and thanks" decoding="async">
+</div>
+
+<script>
+  // Email is never written in the HTML. It's built in pieces when the page loads.
+  (function () {
+    var user = ["hel", "lo"].join("");
+    var domain = ["stephen", "grace"].join("") + String.fromCharCode(46) + "com";
+    var address = user + String.fromCharCode(64) + domain;
+    var link = document.getElementById("email");
+    link.href = "mail" + "to:" + address;
+    link.textContent = "Contact";
+    // The arrow is drawn, not typed, so it looks the same on every device whatever font is installed.
+    var arrow = document.createElement("span");
+    arrow.className = "arrow";
+    arrow.setAttribute("aria-hidden", "true");
+    arrow.innerHTML = '<svg viewBox="0 0 11 8" focusable="false"><path d="M0.5 4H10.1M6.9 0.8L10.1 4L6.9 7.2"/></svg>';
+    link.appendChild(arrow);
+  })();
+
+  // The row drifts right to left. Hover it and the drift pauses. Click an image and it grows in place while the
+  // others shrink; click another and the highlight moves to that one. Move off the row and everything settles
+  // back, then the drift carries on.
+  (function () {
+    // ---- Tweak here ----
+    var EASE = [0.5, 0, 0.05, 1];   // cubic-bezier(0.5, 0, 0.05, 1)
+    var DURATION = 800;            // milliseconds for a grow, shrink or hand-over
+    var SPEED = 0.0575;             // drift speed, in screen heights per second
+    var REST = 0.3975;             // image height at rest, share of screen height (1.5 x the earlier 0.265)
+    var BIG = 0.846;               // height of the opened image
+    var SHRINK = 0.72;             // size of the others while one is open, relative to rest
+    var STOP = 0.12;               // seconds for the drift to ease to a stop when you hover the row
+    var GO = 0.25;                 // seconds of smoothing as the drift eases back in after you move off
+    // --------------------
+
+    var rail = document.querySelector(".rail");
+    var header = document.querySelector(".top");
+    if (!rail || !header) return;
+    var originals = Array.prototype.slice.call(rail.querySelectorAll("img, video"));
+    var N = originals.length;
+    if (N < 2) return;
+
+    var reduce = !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+    var dur = reduce ? 1 : DURATION;
+    var A = originals.reduce(function (s, el) { return s + el.getAttribute("width") / el.getAttribute("height"); }, 0) / N;
+
+    function bezier(x1, y1, x2, y2) {
+      var cx = 3 * x1, bx = 3 * (x2 - x1) - cx, ax = 1 - cx - bx;
+      var cy = 3 * y1, by = 3 * (y2 - y1) - cy, ay = 1 - cy - by;
+      function sx(t) { return ((ax * t + bx) * t + cx) * t; }
+      function sy(t) { return ((ay * t + by) * t + cy) * t; }
+      function dx(t) { return (3 * ax * t + 2 * bx) * t + cx; }
+      return function (x) {
+        if (x <= 0) return 0;
+        if (x >= 1) return 1;
+        var t = x, i, e, d;
+        for (i = 0; i < 8; i++) {
+          e = sx(t) - x;
+          if (Math.abs(e) < 1e-6) return sy(t);
+          d = dx(t);
+          if (Math.abs(d) < 1e-6) break;
+          t -= e / d;
+        }
+        var lo = 0, hi = 1;
+        t = x;
+        for (i = 0; i < 32; i++) {
+          e = sx(t) - x;
+          if (Math.abs(e) < 1e-6) break;
+          if (e > 0) hi = t; else lo = t;
+          t = (lo + hi) / 2;
+        }
+        return sy(t);
+      };
+    }
+    var ease = bezier(EASE[0], EASE[1], EASE[2], EASE[3]);
+    function mod(a, n) { return ((a % n) + n) % n; }
+
+    // A value that eases from where it is to a new target. Retargeting mid-flight starts from the current value.
+    function Tween(v) { this.from = v; this.to = v; this.t0 = 0; this.dur = 1; }
+    Tween.prototype.value = function (now) {
+      var p = (now - this.t0) / this.dur;
+      return p >= 1 ? this.to : this.from + (this.to - this.from) * ease(p);
+    };
+    Tween.prototype.set = function (target, now) {
+      if (target === this.to) return;
+      this.from = this.value(now); this.to = target; this.t0 = now; this.dur = dur;
+    };
+    Tween.prototype.snap = function (target) { this.from = this.to = target; };
+
+    var els = originals.slice();
+    var W, H, restH, shrunkH, bigH, slotW, M;
+    var ht = [], tag = [], gx = [], gw = [], gh = [], gslot = [], hidden = [], isVid = [], playing = [], E;
+    var dim = new Tween(0);      // 0 = nothing open, 1 = one image is open and the rest are shrunk
+    var pivot = new Tween(0);    // the point in the row that stays put while things resize (a slot position)
+    var shift = new Tween(0);    // nudges the row so an enlarged image at the screen edge stays fully visible
+    var S = 0, speedMul = 1, active = -1, prevActive = -1, lastHit = 0, last = 0;
+    var px = 0, py = 0, inside = false, touchMode = false, over = false, prevOver = false;
+
+    function measure() {
+      W = rail.clientWidth;
+      H = rail.clientHeight;
+      var headerBottom = header.getBoundingClientRect().bottom;
+      restH = REST * H;
+      bigH = Math.max(restH * 1.2, Math.min(BIG * H, H - headerBottom - 8, (W - 16) / A));
+      shrunkH = restH * SHRINK;
+      slotW = restH * A;
+      var bigW = bigH * A;
+      var K = Math.max(1, Math.ceil(1.15 * (W + 2 * bigW) / (SHRINK * slotW * N)));
+      M = N * K;
+      while (els.length < M) {
+        var c = originals[els.length % N].cloneNode(true);
+        c.alt = "";
+        c.removeAttribute("aria-label");
+        c.removeAttribute("role");
+        c.setAttribute("aria-hidden", "true");
+        rail.appendChild(c);
+        els.push(c);
+      }
+      while (els.length > M) { var gone = els.pop(); if (gone.pause) gone.pause(); rail.removeChild(gone); }
+      els.forEach(function (el) { el.style.width = bigW + "px"; el.style.height = bigH + "px"; });
+      ht = []; tag = []; gx = []; gw = []; gh = []; gslot = []; hidden = []; isVid = []; playing = [];
+      for (var e = 0; e < M; e++) {
+        ht.push(new Tween(restH)); tag.push(NaN); gx.push(-1e9); gw.push(0); gh.push(0); gslot.push(NaN); hidden.push(undefined);
+        isVid.push(els[e].tagName === "VIDEO"); playing.push(isVid[e] && !els[e].paused);
+        if (isVid[e]) { els[e].muted = true; els[e].defaultMuted = true; els[e].loop = true; els[e].controls = false; }
+      }
+      E = new Float64Array(M + 1);
+      active = prevActive = -1;
+      dim.snap(0); shift.snap(0);
+    }
+
+    // Every image has one height that eases to wherever it should be: big, shrunk or at rest.
+    // Because each size moves along the same curve, every image slides in one direction only, with no wobble.
+    function levelFor(slot) {
+      return slot === active ? bigH : (dim.to > 0 ? shrunkH : restH);
+    }
+    function retarget(now) {
+      for (var e = 0; e < M; e++) if (tag[e] === tag[e]) ht[e].set(levelFor(tag[e]), now);
+    }
+
+    // How far to nudge the row so the enlarged image stays on screen.
+    function shiftFor(slot) {
+      var c = (slot + 0.5) * slotW - S;
+      var half = bigH * A / 2, margin = 8;
+      var lo = half + margin, hi = W - half - margin;
+      if (hi < lo) return W / 2 - c;
+      return Math.min(hi, Math.max(lo, c)) - c;
+    }
+
+    // Videos only run while they are on or near the screen, so the page never decodes more than it shows.
+    // Each one is muted and loops, like a GIF, but it's a real video file.
+    function run(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    function stopAll() { for (var e = 0; e < M; e++) if (playing[e]) { playing[e] = false; els[e].pause(); } }
+    function hitTest(x, y) {
+      for (var e = 0; e < M; e++) {
+        // A shrunk neighbour keeps the hit area it had at rest, so the pointer never falls through the gap above it.
+        if (x >= gx[e] && x <= gx[e] + gw[e] && y >= H - Math.max(gh[e], restH)) return gslot[e];
+      }
+      return -1;
+    }
+
+    function frame(now) {
+      requestAnimationFrame(frame);
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016;
+      last = now;
+
+      // Is the pointer over the row? Checked every frame, because the row moves under a still pointer.
+      if (!touchMode) {
+        var hit = inside ? hitTest(Math.min(Math.max(px, 20), W - 20), py) : -1;
+        if (hit >= 0) { over = true; lastHit = now; }
+        else if (over && (!inside || now - lastHit > 90)) over = false;
+        if (!over) active = -1;                 // moving off the row closes whatever is open
+        if (over !== prevOver) { rail.classList.toggle("is-over", over); prevOver = over; }
+      }
+
+      if (active !== prevActive) {
+        if (active >= 0) {
+          var u = active + 0.5;
+          if (dim.value(now) < 0.002) pivot.snap(u); else pivot.set(u, now);
+          speedMul = 0;                       // the row holds still while an image is open
+          shift.set(shiftFor(active), now);
+          dim.set(1, now);
+        } else {
+          dim.set(0, now);
+          shift.set(0, now);
+        }
+        prevActive = active;
+        retarget(now);
+      }
+
+      // Hovering the row pauses the drift. It only picks back up once the images have mostly settled,
+      // so it never pulls against them.
+      var paused = touchMode ? false : over;
+      if (active >= 0) speedMul = 0;
+      else if (paused) speedMul += (0 - speedMul) * (1 - Math.exp(-dt / STOP));
+      else {
+        var back = Math.min(1, Math.max(0, (1 - dim.value(now) - 0.3) / 0.7));
+        speedMul += (back * back * (3 - 2 * back) - speedMul) * (1 - Math.exp(-dt / GO));
+      }
+      if (!reduce) S += SPEED * H * dt * speedMul;
+
+      var shiftV = shift.value(now), pivotV = pivot.value(now);
+      var m0 = Math.floor((S + W / 2) / slotW - M / 2);
+      var k, m, e, h;
+      E[0] = 0;
+      for (k = 0; k < M; k++) {
+        m = m0 + k;
+        e = mod(m, M);
+        if (tag[e] !== m) { tag[e] = m; ht[e] = new Tween(levelFor(m)); }
+        h = ht[e].value(now);
+        gh[e] = h;
+        gw[e] = h * A;
+        gslot[e] = m;
+        E[k + 1] = E[k] + (gw[e] - slotW);
+      }
+      var up = Math.min(Math.max(pivotV - m0, 0), M - 1e-6), ip = Math.floor(up);
+      var Ep = E[ip] + (up - ip) * (gw[mod(m0 + ip, M)] - slotW);
+      for (k = 0; k < M; k++) {
+        m = m0 + k;
+        e = mod(m, M);
+        var x = m * slotW - S + E[k] - Ep + shiftV;
+        gx[e] = x;
+        els[e].style.transform = "translate3d(" + x.toFixed(2) + "px,0,0) scale(" + (gh[e] / bigH).toFixed(5) + ")";
+        var off = x + gw[e] < -2 || x > W + 2;
+        if (off !== hidden[e]) { els[e].style.visibility = off ? "hidden" : "visible"; hidden[e] = off; }
+        if (isVid[e] && !reduce) {
+          var gap = Math.max(-gw[e] - x, x - W);              // below 0 while any part is on screen, else the distance off screen
+          if (!playing[e] && gap < slotW * 0.75) { playing[e] = true; run(els[e]); }
+          else if (playing[e] && gap > slotW * 1.5) { playing[e] = false; els[e].pause(); }
+        }
+      }
+    }
+
+    // ---- Pointer ----
+    window.addEventListener("pointermove", function (ev) {
+      if (ev.pointerType === "touch") return;
+      touchMode = false;
+      var r = rail.getBoundingClientRect();
+      px = ev.clientX - r.left;
+      py = ev.clientY - r.top;
+      inside = true;
+    }, { passive: true });
+    document.documentElement.addEventListener("mouseleave", function () { inside = false; });
+    window.addEventListener("blur", function () { inside = false; });
+
+    // Click or tap an image to open it. Click another to move to that one. Click the open one to close it.
+    // Touch has no hover, so a tap on empty space closes it too.
+    rail.addEventListener("pointerdown", function (ev) {
+      if (ev.pointerType === "touch") touchMode = true;
+    });
+    window.addEventListener("click", function (ev) {
+      if (ev.target.closest && ev.target.closest("a")) return;
+      if (ev.detail === 0) return;
+      var r = rail.getBoundingClientRect();
+      var hit = hitTest(Math.min(Math.max(ev.clientX - r.left, 20), W - 20), ev.clientY - r.top);
+      if (hit < 0) { if (touchMode) active = -1; return; }
+      active = hit === active ? -1 : hit;
+    });
+
+    window.addEventListener("resize", measure);
+    document.addEventListener("visibilitychange", function () { last = 0; if (document.hidden) stopAll(); });
+    // Phones in low-power mode can refuse to autoplay. The first touch or click starts the videos instead.
+    function unlock() { for (var e = 0; e < M; e++) if (playing[e] && els[e].paused) run(els[e]); }
+    window.addEventListener("pointerdown", unlock, { once: true, passive: true });
+    rail.classList.add("is-live");
+    measure();
+    requestAnimationFrame(frame);
+  })();
+</script>
+</body>
+</html>
