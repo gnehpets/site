@@ -14,7 +14,8 @@
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <style>
   /* Layout: text top-left on black. One row of same-size images and looping videos pinned to the bottom, drifting
-     right to left. Hover the row: the drift pauses. Click one: it grows in place and the others shrink. */
+     right to left. Hover the row: the drift pauses. Click one: it grows in place and the others shrink.
+     Drag or swipe the row to move it by hand. */
   :root {
     --bg: #000000;
     --fg: #ffffff;
@@ -73,10 +74,20 @@
   .rail::-webkit-scrollbar { display: none; }
   .rail img, .rail video { display: block; flex: none; height: 39.75vh; width: auto; max-width: none; }
   .rail video { aspect-ratio: 1190 / 1684; object-fit: cover; background: #000; }
-  .rail.is-over { cursor: pointer; }
+  .rail.is-over { cursor: grab; }
 
-  /* With script each image is placed and scaled every frame. */
-  .rail.is-live { display: block; overflow: hidden; touch-action: none; }
+  /* With script each image is placed and scaled every frame. The pointer never lands on a picture or video itself,
+     so a tap or a drag behaves the same on all of them in every browser. */
+  .rail.is-live {
+    display: block;
+    overflow: hidden;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rail.is-dragging { cursor: grabbing; }
   .is-live img, .is-live video {
     position: absolute;
     left: 0;
@@ -85,6 +96,7 @@
     visibility: hidden;
     transform-origin: 0 100%;
     will-change: transform;
+    pointer-events: none;
     user-select: none;
     -webkit-user-drag: none;
   }
@@ -150,19 +162,21 @@
     link.appendChild(arrow);
   })();
 
-  // The row drifts right to left. Hover it and the drift pauses. Click an image and it grows in place while the
-  // others shrink; click another and the highlight moves to that one. Move off the row and everything settles
-  // back, then the drift carries on.
+  // The row drifts right to left. Hover it and the drift pauses. Click or tap an image and it grows in place while
+  // the others shrink; click another and the highlight moves to that one. Move off the row and everything settles
+  // back, then the drift carries on. Drag (mouse) or swipe (touch) to move the row by hand; it coasts a little
+  // after a flick, then the drift picks up again.
   (function () {
     // ---- Tweak here ----
     var EASE = [0.5, 0, 0.05, 1];   // cubic-bezier(0.5, 0, 0.05, 1)
     var DURATION = 800;            // milliseconds for a grow, shrink or hand-over
-    var SPEED = 0.0575;             // drift speed, in screen heights per second
+    var SPEED = 0.066125;           // drift speed, in screen heights per second (0.0575 x 1.15)
     var REST = 0.3975;             // image height at rest, share of screen height (1.5 x the earlier 0.265)
     var BIG = 0.846;               // height of the opened image
     var SHRINK = 0.72;             // size of the others while one is open, relative to rest
     var STOP = 0.12;               // seconds for the drift to ease to a stop when you hover the row
     var GO = 0.25;                 // seconds of smoothing as the drift eases back in after you move off
+    var FLING = 0.45;              // seconds for the momentum of a flick to fade out
     // --------------------
 
     var rail = document.querySelector(".rail");
@@ -225,8 +239,12 @@
     var dim = new Tween(0);      // 0 = nothing open, 1 = one image is open and the rest are shrunk
     var pivot = new Tween(0);    // the point in the row that stays put while things resize (a slot position)
     var shift = new Tween(0);    // nudges the row so an enlarged image at the screen edge stays fully visible
-    var S = 0, speedMul = 1, active = -1, prevActive = -1, lastHit = 0, last = 0;
+    // 'No image' for the open slot and for hit tests. A plain -1 would clash with a real slot: slot numbers go
+    // negative once you drag the row to the right.
+    var NONE = -1e9;
+    var S = 0, speedMul = 1, active = NONE, prevActive = NONE, lastHit = 0, last = 0;
     var px = 0, py = 0, inside = false, touchMode = false, over = false, prevOver = false;
+    var press = null, dragging = false, coasting = false, vel = 0, wheelAt = -1e9;
 
     function measure() {
       W = rail.clientWidth;
@@ -257,7 +275,7 @@
         if (isVid[e]) { els[e].muted = true; els[e].defaultMuted = true; els[e].loop = true; els[e].controls = false; }
       }
       E = new Float64Array(M + 1);
-      active = prevActive = -1;
+      active = prevActive = NONE;
       dim.snap(0); shift.snap(0);
     }
 
@@ -288,7 +306,7 @@
         // A shrunk neighbour keeps the hit area it had at rest, so the pointer never falls through the gap above it.
         if (x >= gx[e] && x <= gx[e] + gw[e] && y >= H - Math.max(gh[e], restH)) return gslot[e];
       }
-      return -1;
+      return NONE;
     }
 
     function frame(now) {
@@ -298,15 +316,15 @@
 
       // Is the pointer over the row? Checked every frame, because the row moves under a still pointer.
       if (!touchMode) {
-        var hit = inside ? hitTest(Math.min(Math.max(px, 20), W - 20), py) : -1;
-        if (hit >= 0) { over = true; lastHit = now; }
+        var hit = inside ? hitTest(Math.min(Math.max(px, 20), W - 20), py) : NONE;
+        if (hit !== NONE) { over = true; lastHit = now; }
         else if (over && (!inside || now - lastHit > 90)) over = false;
-        if (!over) active = -1;                 // moving off the row closes whatever is open
+        if (!over) active = NONE;               // moving off the row closes whatever is open
         if (over !== prevOver) { rail.classList.toggle("is-over", over); prevOver = over; }
       }
 
       if (active !== prevActive) {
-        if (active >= 0) {
+        if (active !== NONE) {
           var u = active + 0.5;
           if (dim.value(now) < 0.002) pivot.snap(u); else pivot.set(u, now);
           speedMul = 0;                       // the row holds still while an image is open
@@ -323,13 +341,19 @@
       // Hovering the row pauses the drift. It only picks back up once the images have mostly settled,
       // so it never pulls against them.
       var paused = touchMode ? false : over;
-      if (active >= 0) speedMul = 0;
+      var holding = dragging || coasting || now - wheelAt < 160;   // being moved by hand: no drift on top
+      if (active !== NONE || holding) speedMul = 0;
       else if (paused) speedMul += (0 - speedMul) * (1 - Math.exp(-dt / STOP));
       else {
         var back = Math.min(1, Math.max(0, (1 - dim.value(now) - 0.3) / 0.7));
         speedMul += (back * back * (3 - 2 * back) - speedMul) * (1 - Math.exp(-dt / GO));
       }
       if (!reduce) S += SPEED * H * dt * speedMul;
+      if (coasting) {
+        S += vel * dt;
+        vel *= Math.exp(-dt / FLING);
+        if (Math.abs(vel) < 12) { coasting = false; vel = 0; }
+      }
 
       var shiftV = shift.value(now), pivotV = pivot.value(now);
       var m0 = Math.floor((S + W / 2) / slotW - M / 2);
@@ -375,19 +399,68 @@
     document.documentElement.addEventListener("mouseleave", function () { inside = false; });
     window.addEventListener("blur", function () { inside = false; });
 
-    // Click or tap an image to open it. Click another to move to that one. Click the open one to close it.
-    // Touch has no hover, so a tap on empty space closes it too.
-    rail.addEventListener("pointerdown", function (ev) {
-      if (ev.pointerType === "touch") touchMode = true;
-    });
-    window.addEventListener("click", function (ev) {
+    // Press and release without moving is a click or tap: open an image, move to another, or close the open one.
+    // Touch has no hover, so a tap on empty space closes it too. Press and move is a drag: it closes whatever is
+    // open and carries the row with the pointer, then lets it coast a little if you let go mid-swipe.
+    window.addEventListener("pointerdown", function (ev) {
+      if (press) return;                                                // one finger at a time
+      if (ev.pointerType === "mouse" && ev.button !== 0) return;
       if (ev.target.closest && ev.target.closest("a")) return;
-      if (ev.detail === 0) return;
+      touchMode = ev.pointerType === "touch";
+      coasting = false; vel = 0;                                        // a touch catches a row that is still coasting
+      press = { id: ev.pointerId, type: ev.pointerType, x0: ev.clientX, y0: ev.clientY, S0: S, moved: false,
+                pts: [{ t: ev.timeStamp, x: ev.clientX }] };
+      try { rail.setPointerCapture(ev.pointerId); } catch (err) {}
+    });
+    window.addEventListener("pointermove", function (ev) {
+      if (!press || ev.pointerId !== press.id) return;
+      var dx = ev.clientX - press.x0;
+      if (!press.moved) {
+        var dy = ev.clientY - press.y0, slop = press.type === "touch" ? 9 : 5;
+        if (dx * dx + dy * dy < slop * slop) return;
+        press.moved = true; dragging = true;
+        press.x0 = ev.clientX; press.S0 = S;                            // pick the row up from here, so it never jumps
+        active = NONE;
+        rail.classList.add("is-dragging");
+        dx = 0;
+      }
+      S = press.S0 - dx;
+      press.pts.push({ t: ev.timeStamp, x: ev.clientX });
+      while (press.pts.length > 2 && ev.timeStamp - press.pts[0].t > 100) press.pts.shift();
+    }, { passive: true });
+    function release(ev) {
+      if (!press || ev.pointerId !== press.id) return;
+      var p = press; press = null;
+      try { rail.releasePointerCapture(p.id); } catch (err) {}
+      if (p.moved) {
+        dragging = false;
+        rail.classList.remove("is-dragging");
+        var a = p.pts[0], b = p.pts[p.pts.length - 1];
+        if (!reduce && ev.type === "pointerup" && p.pts.length > 1 && b.t > a.t && ev.timeStamp - b.t < 80) {
+          var v = -(b.x - a.x) / ((b.t - a.t) / 1000);                  // row speed, opposite to the pointer
+          v = Math.max(-4000, Math.min(4000, v));
+          if (Math.abs(v) > 60) { vel = v; coasting = true; }
+        }
+        return;
+      }
+      if (ev.type !== "pointerup") return;
       var r = rail.getBoundingClientRect();
       var hit = hitTest(Math.min(Math.max(ev.clientX - r.left, 20), W - 20), ev.clientY - r.top);
-      if (hit < 0) { if (touchMode) active = -1; return; }
-      active = hit === active ? -1 : hit;
-    });
+      if (hit === NONE) { if (touchMode) active = NONE; return; }
+      active = hit === active ? NONE : hit;
+    }
+    window.addEventListener("pointerup", release);
+    window.addEventListener("pointercancel", release);
+
+    // A sideways swipe on a trackpad moves the row too.
+    window.addEventListener("wheel", function (ev) {
+      var dx = ev.deltaMode === 1 ? ev.deltaX * 16 : ev.deltaX;
+      if (Math.abs(dx) <= Math.abs(ev.deltaY)) return;
+      ev.preventDefault();
+      active = NONE; coasting = false; vel = 0;
+      S += dx;
+      wheelAt = performance.now();
+    }, { passive: false });
 
     window.addEventListener("resize", measure);
     document.addEventListener("visibilitychange", function () { last = 0; if (document.hidden) stopAll(); });
