@@ -55,10 +55,10 @@
   .top a { display: block; width: fit-content; color: inherit; text-decoration: none; }
   .top a:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
   .group:has(#email:empty) { display: none; }
-  .arrow { display: inline-block; margin-left: 0.28em; line-height: 0; transition: transform 400ms cubic-bezier(0.5, 0, 0.05, 1); }
+  .arrow { display: inline-block; margin-left: 0.28em; line-height: 0; transform: translate3d(0, 0, 0); will-change: transform; backface-visibility: hidden; -webkit-backface-visibility: hidden; transition: transform 400ms cubic-bezier(0.5, 0, 0.05, 1); }
   .arrow svg { display: block; width: 0.92em; height: 0.67em; fill: none; stroke: currentColor; stroke-width: 1.25; stroke-linecap: butt; stroke-linejoin: miter; overflow: visible; }
-  #email:focus-visible .arrow { transform: translateX(3px); }
-  @media (hover: hover) { #email:hover .arrow { transform: translateX(3px); } }
+  #email:focus-visible .arrow { transform: translate3d(3px, 0, 0); }
+  @media (hover: hover) { #email:hover .arrow { transform: translate3d(3px, 0, 0); } }
   @media (prefers-reduced-motion: reduce) { .arrow { transition: none; } }
 
   /* Without script the row is a plain strip you can scroll by hand. */
@@ -118,31 +118,31 @@
 
 <!-- To change the order, cut and paste whole <img> or <video> lines. Everything should share one aspect ratio. -->
 <div class="rail">
-  <video src="video/constellation.mp4" poster="video/constellation.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: Taurus Constellation lettering"></video>
-  <img src="images/SG_01.jpg" width="1272" height="1800" alt="#decOde: A collection of HEX colour code words, pink booklet cover" decoding="async">
   <video src="video/confetti-poster.mp4" poster="video/confetti-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: The Corner Shop clearance sale with yellow confetti"></video>
-  <img src="images/SG_08.jpg" width="1272" height="1800" alt="PASSÉ, a ballet exhibition by Brad Walls: poster with dancers in concentric circles on red" decoding="async">
-  <img src="images/SG_03.jpg" width="1272" height="1800" alt="#decOde: pages for #ca571e, #c105e7, #5a55ed and #7a7700" decoding="async">
-  <video src="video/blooming-flower.mp4" poster="video/blooming-flower.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: a white rose blooming on pale blue"></video>
-  <img src="images/SG_05.jpg" width="1272" height="1800" alt="#decOde: pages for #c0ffee, #dabbed, #decade and #deface" decoding="async">
-  <video src="video/faces-poster.mp4" poster="video/faces-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: collaged objects forming faces"></video>
-  <img src="images/SG_12.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: printed lyric sheet" decoding="async">
-  <img src="images/SG_15.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knit sketches and portrait crop" decoding="async">
-  <img src="images/SG_10.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: track credits" decoding="async">
-  <video src="video/sanctuary.mp4" poster="video/sanctuary.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Sanctuary: animated lookbook"></video>
-  <img src="images/SG_06.jpg" width="1272" height="1800" alt="PASSÉ: red poster with vertical lettering" decoding="async">
-  <video src="video/taurus-specimen.mp4" poster="video/taurus-specimen.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated type specimen poster: Taurus"></video>
-  <video src="video/self.mp4" poster="video/self.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Self: animated lookbook"></video>
-  <img src="images/SG_09.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: album cover" decoding="async">
-  <img src="images/SG_07.jpg" width="1272" height="1800" alt="PASSÉ: dark red poster with exhibition details" decoding="async">
-  <img src="images/SG_04.jpg" width="1272" height="1800" alt="#decOde: pages for #d00d1e, #d00dad, #ba11ad and #beaded" decoding="async">
-  <video src="video/chair-poster.mp4" poster="video/chair-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: concentric red and blue stripes"></video>
-  <video src="video/passe-posters.mp4" poster="video/passe-posters.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="PASSÉ, a ballet exhibition by Brad Walls: animated posters"></video>
-  <img src="images/SG_02.jpg" width="1272" height="1800" alt="#decOde: pages for #acce55, #babb1e, #beefed and #b00b00" decoding="async">
-  <img src="images/SG_11.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: blue vinyl record label" decoding="async">
-  <img src="images/SG_14.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knitwear lookbook layout" decoding="async">
-  <video src="video/stacked-poster.mp4" poster="video/stacked-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: stacked text and portraits"></video>
   <img src="images/SG_13.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: list of instruments and thanks" decoding="async">
+  <img src="images/SG_03.jpg" width="1272" height="1800" alt="#decOde: pages for #ca571e, #c105e7, #5a55ed and #7a7700" decoding="async">
+  <img src="images/SG_08.jpg" width="1272" height="1800" alt="PASSÉ, a ballet exhibition by Brad Walls: poster with dancers in concentric circles on red" decoding="async">
+  <video src="video/blooming-flower.mp4" poster="video/blooming-flower.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: a white rose blooming on pale blue"></video>
+  <img src="images/SG_15.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knit sketches and portrait crop" decoding="async">
+  <img src="images/SG_11.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: blue vinyl record label" decoding="async">
+  <img src="images/SG_07.jpg" width="1272" height="1800" alt="PASSÉ: dark red poster with exhibition details" decoding="async">
+  <video src="video/faces-poster.mp4" poster="video/faces-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: collaged objects forming faces"></video>
+  <img src="images/SG_05.jpg" width="1272" height="1800" alt="#decOde: pages for #c0ffee, #dabbed, #decade and #deface" decoding="async">
+  <img src="images/SG_09.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: album cover" decoding="async">
+  <video src="video/stacked-poster.mp4" poster="video/stacked-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: stacked text and portraits"></video>
+  <img src="images/SG_14.jpg" width="1272" height="1800" alt="Tsu Lange Yor x Zankov: knitwear lookbook layout" decoding="async">
+  <video src="video/passe-posters.mp4" poster="video/passe-posters.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="PASSÉ, a ballet exhibition by Brad Walls: animated posters"></video>
+  <video src="video/taurus-specimen.mp4" poster="video/taurus-specimen.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated type specimen poster: Taurus"></video>
+  <img src="images/SG_02.jpg" width="1272" height="1800" alt="#decOde: pages for #acce55, #babb1e, #beefed and #b00b00" decoding="async">
+  <img src="images/SG_12.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: printed lyric sheet" decoding="async">
+  <video src="video/chair-poster.mp4" poster="video/chair-poster.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: concentric red and blue stripes"></video>
+  <video src="video/self.mp4" poster="video/self.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Self: animated lookbook"></video>
+  <img src="images/SG_04.jpg" width="1272" height="1800" alt="#decOde: pages for #d00d1e, #d00dad, #ba11ad and #beaded" decoding="async">
+  <img src="images/SG_10.jpg" width="1272" height="1800" alt="Nick Ward, House With The Blue Door: track credits" decoding="async">
+  <video src="video/constellation.mp4" poster="video/constellation.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Animated poster: Taurus Constellation lettering"></video>
+  <video src="video/sanctuary.mp4" poster="video/sanctuary.jpg" width="1190" height="1684" muted loop playsinline preload="none" disablepictureinpicture disableremoteplayback role="img" aria-label="Tsu Lange Yor x Zankov, Sanctuary: animated lookbook"></video>
+  <img src="images/SG_01.jpg" width="1272" height="1800" alt="#decOde: A collection of HEX colour code words, pink booklet cover" decoding="async">
+  <img src="images/SG_06.jpg" width="1272" height="1800" alt="PASSÉ: red poster with vertical lettering" decoding="async">
 </div>
 
 <script>
@@ -235,7 +235,7 @@
 
     var els = originals.slice();
     var W, H, restH, shrunkH, bigH, slotW, M;
-    var ht = [], tag = [], gx = [], gw = [], gh = [], gslot = [], hidden = [], isVid = [], playing = [], E;
+    var ht = [], tag = [], gx = [], gw = [], gh = [], gslot = [], hidden = [], isVid = [], playing = [], X = [], E;
     var dim = new Tween(0);      // 0 = nothing open, 1 = one image is open and the rest are shrunk
     var pivot = new Tween(0);    // the point in the row that stays put while things resize (a slot position)
     var shift = new Tween(0);    // nudges the row so an enlarged image at the screen edge stays fully visible
@@ -371,12 +371,18 @@
       }
       var up = Math.min(Math.max(pivotV - m0, 0), M - 1e-6), ip = Math.floor(up);
       var Ep = E[ip] + (up - ip) * (gw[mod(m0 + ip, M)] - slotW);
+      for (k = 0; k < M; k++) X[k] = (m0 + k) * slotW - S + E[k] - Ep + shiftV;
+      X[M] = X[M - 1] + gw[mod(m0 + M - 1, M)];
+      // Each picture's edges are snapped to whole device pixels, and a picture's right edge is exactly its neighbour's left
+      // edge. Pictures then tile with no 1px black seam and no overlap, however fast or slowly the row is moving.
+      var dpr = window.devicePixelRatio || 1;
       for (k = 0; k < M; k++) {
         m = m0 + k;
         e = mod(m, M);
-        var x = m * slotW - S + E[k] - Ep + shiftV;
+        var x = X[k];
         gx[e] = x;
-        els[e].style.transform = "translate3d(" + x.toFixed(2) + "px,0,0) scale(" + (gh[e] / bigH).toFixed(5) + ")";
+        var xl = Math.round(x * dpr) / dpr, xr = Math.round(X[k + 1] * dpr) / dpr;
+        els[e].style.transform = "translate3d(" + xl.toFixed(3) + "px,0,0) scale(" + ((xr - xl) / (bigH * A)).toFixed(6) + "," + (gh[e] / bigH).toFixed(5) + ")";
         var off = x + gw[e] < -2 || x > W + 2;
         if (off !== hidden[e]) { els[e].style.visibility = off ? "hidden" : "visible"; hidden[e] = off; }
         if (isVid[e] && !reduce) {
